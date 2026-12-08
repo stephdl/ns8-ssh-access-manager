@@ -1,7 +1,14 @@
 {
   "name": "sam",
   "description": {
-    "en": "Audit and manage SSH authorized keys across your infrastructure. Detects anomalies, enforces ANSSI compliance, and provides a web UI for key lifecycle management."
+    "en": "Audit and manage SSH authorized keys across your infrastructure. Detects anomalies, enforces ANSSI compliance, and provides a web UI for key lifecycle management.",
+    "fr": "Auditez et gérez les clés SSH autorisées sur toute votre infrastructure. Détecte les anomalies, applique la conformité ANSSI et fournit une interface web pour gérer le cycle de vie des clés.",
+    "it": "Verifica e gestisci le chiavi SSH autorizzate in tutta l'infrastruttura. Rileva le anomalie, applica la conformità ANSSI e offre un'interfaccia web per gestire il ciclo di vita delle chiavi.",
+    "de": "Prüfen und verwalten Sie autorisierte SSH-Schlüssel in Ihrer gesamten Infrastruktur. Erkennt Anomalien, setzt die ANSSI-Konformität durch und bietet eine Weboberfläche für den Lebenszyklus der Schlüssel.",
+    "es": "Audita y gestiona las claves SSH autorizadas en toda tu infraestructura. Detecta anomalías, aplica la conformidad ANSSI y ofrece una interfaz web para gestionar el ciclo de vida de las claves.",
+    "pt": "Audite e gira as chaves SSH autorizadas em toda a sua infraestrutura. Deteta anomalias, aplica a conformidade ANSSI e oferece uma interface web para gerir o ciclo de vida das chaves.",
+    "pt_BR": "Audite e gerencie as chaves SSH autorizadas em toda a sua infraestrutura. Detecta anomalias, aplica a conformidade ANSSI e oferece uma interface web para gerenciar o ciclo de vida das chaves.",
+    "eu": "Ikuskatu eta kudeatu baimendutako SSH gakoak zure azpiegitura osoan. Anomaliak detektatzen ditu, ANSSI betetzea ezartzen du eta gakoen bizi-zikloa kudeatzeko web interfazea eskaintzen du."
   },
   "categories": [
     "security"
