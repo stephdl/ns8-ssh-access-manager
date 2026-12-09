@@ -5,10 +5,20 @@ Library    SSHLibrary
 ${CLUSTER_USER}     admin
 ${CLUSTER_PASSWORD}    Nethesis,1234
 ${TEST_HOST}    sam.ns8-ci.test
+${ADMIN_PASSWORD}    Nethesis,1234
+${SCENARIO}    install
 
 *** Test Cases ***
 Check if ssh-access-manager is installed correctly
-    ${output}  ${rc} =    Execute Command    add-module ${IMAGE_URL} 1
+    # The update scenario starts from the release published in the stephdl forge,
+    # and moves it to the image under test once it holds data
+    IF    '${SCENARIO}' == 'update'
+        Enable the stephdl forge
+        ${image} =    Set Variable    sam
+    ELSE
+        ${image} =    Set Variable    ${IMAGE_URL}
+    END
+    ${output}  ${rc} =    Execute Command    add-module ${image} 1
     ...    return_rc=True
     Should Be Equal As Integers    ${rc}  0
     &{output} =    Evaluate    ${output}
@@ -46,9 +56,27 @@ Check if a password can be reset
     # bin/reset-password is how an operator recovers an account, and nothing
     # exercised it
     ${output}  ${rc} =    Execute Command
-    ...    runagent -m ${module_id} reset-password --username admin --password 'Nethesis,1234'
+    ...    runagent -m ${module_id} reset-password --username admin --password '${ADMIN_PASSWORD}'
     ...    return_rc=True
     Should Be Equal As Integers    ${rc}  0
+    Wait Until Keyword Succeeds    60s    5s    The admin can log in
+
+Update ssh-access-manager to the image under test
+    Skip If    '${SCENARIO}' != 'update'    scenario is ${SCENARIO}, nothing to update
+    ${rc} =    Execute Command
+    ...    api-cli run update-module --data '{"force":true,"module_url":"${IMAGE_URL}","instances":["${module_id}"]}'
+    ...    return_rc=True  return_stdout=False
+    Should Be Equal As Integers    ${rc}  0
+    ${image} =    Execute Command    runagent -m ${module_id} printenv IMAGE_URL
+    Should Be Equal    ${image}    ${IMAGE_URL}
+    ${output}  ${rc} =    Execute Command    api-cli run module/${module_id}/get-configuration --data '{}'
+    ...    return_rc=True
+    Should Be Equal As Integers    ${rc}  0
+    ${config} =    Evaluate    json.loads('''${output}''')    modules=json
+    Should Be Equal    ${config}[host]    ${TEST_HOST}    the update must keep the host
+    Wait Until Keyword Succeeds    180s    10s    ssh-access-manager answers behind Traefik
+    # The password was set by the previous release: the database survived the update
+    Wait Until Keyword Succeeds    60s    5s    The admin can log in
 
 Check if the services are running
     ${rc} =    Execute Command
@@ -96,6 +124,20 @@ Check if ssh-access-manager is removed correctly
     Should Be Equal As Integers    ${rc}  0
 
 *** Keywords ***
+Enable the stephdl forge
+    # The module is published there, not in the default NS8 repositories
+    ${rc} =    Execute Command
+    ...    api-cli run add-repository --data '{"name":"stephdl","url":"https://forge.de-labrusse.fr/ns8/updates/","status":true}'
+    ...    return_rc=True  return_stdout=False
+    Should Be Equal As Integers    ${rc}  0
+
+The admin can log in
+    ${output}  ${rc} =    Execute Command
+    ...    curl -fsSk -H 'Host: ${TEST_HOST}' -H 'Content-Type: application/json' -d '{"username":"admin","password":"${ADMIN_PASSWORD}"}' https://127.0.0.1/api/auth/login
+    ...    return_rc=True
+    Should Be Equal As Integers    ${rc}  0
+    Should Contain    ${output}    "username"
+
 Login to cluster-admin
     New Page    https://${NODE_ADDR}/cluster-admin/
     Fill Text    text="Username"    ${CLUSTER_USER}
