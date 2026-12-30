@@ -52,7 +52,14 @@
     "sam_webapp": "sam-Webanwendung",
     "not_configured": "Nicht konfiguriert",
     "open_webapp": "sam öffnen",
-    "configure": "Konfigurieren"
+    "configure": "Konfigurieren",
+    "restart_application": "Anwendung neu starten",
+    "restart_module_warning": "Möchten Sie {name} wirklich neu starten? Der Dienst ist während des Neustarts kurz nicht verfügbar.",
+    "go_to_node_details": "Zu den Knotendetails",
+    "all_services_running": "Alle Dienste laufen",
+    "search_images": "Images suchen",
+    "search_volumes": "Volumes suchen",
+    "service_failed": "Fehlgeschlagen"
   },
   "about": {
     "title": "Über"
@@ -65,7 +72,8 @@
     "get-status": "Status abfragen",
     "configure-module": "Modul konfigurieren",
     "get-configuration": "Konfiguration abrufen",
-    "get-name": "Name abrufen"
+    "get-name": "Name abrufen",
+    "restart-module": "Modul neu starten"
   },
   "task": {
     "cannot_create_task": "Aufgabe {action} kann nicht erstellt werden"

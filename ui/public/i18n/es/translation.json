@@ -52,7 +52,14 @@
     "sam_webapp": "Aplicación web sam",
     "not_configured": "No configurado",
     "open_webapp": "Abrir sam",
-    "configure": "Configurar"
+    "configure": "Configurar",
+    "restart_application": "Reiniciar la aplicación",
+    "restart_module_warning": "¿Seguro que quiere reiniciar {name}? El servicio no estará disponible durante unos instantes.",
+    "go_to_node_details": "Ir a los detalles del nodo",
+    "all_services_running": "Todos los servicios funcionan",
+    "search_images": "Buscar imágenes",
+    "search_volumes": "Buscar volúmenes",
+    "service_failed": "Con fallos"
   },
   "about": {
     "title": "Acerca de"
@@ -65,7 +72,8 @@
     "get-status": "Obtener el estado",
     "configure-module": "Configurar módulo",
     "get-configuration": "Obtener la configuración",
-    "get-name": "Obtener el nombre"
+    "get-name": "Obtener el nombre",
+    "restart-module": "Reiniciar el módulo"
   },
   "task": {
     "cannot_create_task": "No se puede crear la tarea {action}"
