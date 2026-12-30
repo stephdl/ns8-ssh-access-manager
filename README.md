@@ -1,5 +1,7 @@
 # sam
 
+**English** · [Français](README.fr.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Deutsch](README.de.md)
+
 NethServer 8 module for [ssh-access-manager](https://github.com/stephdl/ssh-access-manager) — an SSH access audit and management tool running in a single Alpine Linux container.
 
 ## What it does
@@ -258,7 +260,7 @@ After the first `configure-module`, the web UI is accessible with the following 
 |---|---|
 | `admin` | `admin` |
 
-> **Change the password immediately** after the first login. The default `admin`/`admin` credentials are well-known and must not be left in place on any production instance. Use the web UI (profile menu → Change password) or the `reset-password` script below.
+> **Change the password immediately** after the first login. The default `admin`/`admin` credentials are well-known and must not be left in place on any production instance. Use the web UI (**Admins → Password**) or the `reset-password` script below.
 
 ### Resetting a SAM administrator password from the CLI
 
@@ -342,10 +344,10 @@ After the first scan, all discovered keys are in `PENDING_REVIEW` status. The fo
 | **Validate** | Anomalies tab | Marks the key as `ACTIVE` — legitimate key |
 | **Revoke** | Server detail | Removes the key from `authorized_keys` on the remote server immediately — reason required |
 | **Assign** | Server detail | Associates the key with an administrator (shown in the Owner column) |
-| **Set expiry** | Server detail | Sets a date/time or a duration in hours — key is automatically revoked at expiry |
-| **Remove expiry** | Server detail | Clears expiration (only visible if `expires_at` is set) |
+| **Expiry** | Server detail | Sets a date/time or a duration in hours — key is automatically revoked at expiry |
+| **Unlimited** | Server detail | Clears expiration (only visible if `expires_at` is set) |
 
-Two warning emails are sent before expiry: at `expire_warn_days` days (default: 7) and `expire_warn_days_2` days (default: 2). Both thresholds are configurable without restart from **Settings → Expiry warnings**.
+Two warning emails are sent before expiry: at `expire_warn_days` days (default: 7) and `expire_warn_days_2` days (default: 2). Both thresholds are configurable without restart from **Settings → Scan & expiry alerts**.
 
 Key conformity is checked against ANSSI recommendations: `ssh-ed25519` is always compliant; `ssh-rsa` requires ≥ 4096 bits. Non-compliant keys are flagged with a ⚠️ badge — hover to see the reason.
 
@@ -400,7 +402,7 @@ If a scan detects that an `ACTIVE` key has disappeared from `authorized_keys` wi
 1. The key is moved to `REVOKED` status with `revoked_automatically = true` and `revoked_by = NULL`
 2. An `ANOMALY_DETECTED` entry is created in the audit log
 3. A **CRITICAL email alert** is sent immediately
-4. The key appears in **Anomalies → Out-of-band revocations**
+4. The key appears in **Anomalies → Out-of-system revocations**
 
 Similarly, if a previously revoked or expired key **reappears** on a server (e.g. via `ssh-copy-id` after revocation), it is detected at the next scan and also triggers a CRITICAL alert.
 
@@ -497,13 +499,13 @@ $EXEC system report
 
 ## Smarthost setting discovery
 
-> **Prerequisite**: SAM relies entirely on the NethServer 8 centralized smarthost to send email alerts. **If no smarthost is configured on your NS8 instance, SAM will not send any emails** (PENDING_REVIEW alerts, anomaly notifications, expiry warnings). Configure the smarthost first in the NS8 admin panel under **Settings → Smarthost** before expecting email delivery from SAM.
+> **Prerequisite**: SAM relies entirely on the NethServer 8 centralized smarthost to send email alerts. **If no smarthost is configured on your NS8 instance, SAM will not send any emails** (PENDING_REVIEW alerts, anomaly notifications, expiry warnings). Configure the smarthost first in the NS8 admin panel under **Settings → Email notifications** before expecting email delivery from SAM.
 
-Email alert settings (`SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`) are not part of `configure-module` input. They are discovered automatically from the NethServer 8 centralized [smarthost configuration](https://nethserver.github.io/ns8-core/core/smarthost/) each time the service starts via `bin/discover-smarthost`.
+Email alert settings (`SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD`) are not part of `configure-module` input. They are discovered automatically from the NethServer 8 centralized [smarthost configuration](https://nethserver.github.io/ns8-core/core/smarthost/) each time the service starts via `bin/discover-smarthost`.
 
 If the smarthost configuration changes while the module is running, the event handler `events/smarthost-changed/10reload_services` restarts the service automatically.
 
-The `from` and `to` email addresses are set via `configure-module` and can be left empty to disable email alerts.
+The sender is `no-reply@<domain>`, where the domain is the host name without its first label. Alerts go to the administrators whose **Alerts** option is on, in the **Admins** page of SAM.
 
 ## Uninstall
 
@@ -520,18 +522,15 @@ The runner lives in `ns8-github-actions`, shared by every module. Install it onc
 
 Then, from this directory:
 
-    run-ns8-tests <NODE_ADDR> ghcr.io/nethserver/sam:latest
+    run-ns8-tests <NODE_ADDR> ghcr.io/stephdl/sam:latest
 
 Add `RUN_UI_TESTS=true` to also run the cases tagged `ui`, which capture the
 module pages of cluster-admin in `tests/outputs/browser/screenshot/`.
 
 The tests are made using [Robot Framework](https://robotframework.org/)
 
-## UI translation
+## Translations
 
-Translated with [Weblate](https://hosted.weblate.org/projects/ns8/).
-
-To setup the translation process:
-
-- add [GitHub Weblate app](https://docs.weblate.org/en/latest/admin/continuous.html#github-setup) to your repository
-- add your repository to [hosted.weblate.org](https://hosted.weblate.org) or ask a NethServer developer to add it to ns8 Weblate project
+The UI is translated into English, French, Italian, German, Spanish, Portuguese and Basque, in
+`ui/public/i18n/<lang>/translation.json`. This README is translated into French, Spanish,
+Italian and German, in `README.<lang>.md`.
