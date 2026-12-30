@@ -19,10 +19,20 @@
     "app_volumes": "Volume app|Volumi app",
     "installation_node": "Nodo",
     "mount": "Percorso di mount",
+<<<<<<< Updated upstream
     "sam_webapp": "App web sam",
     "not_configured": "Non configurato",
     "open_webapp": "Apri sam",
     "configure": "Configura"
+=======
+    "restart_application": "Riavvia l'applicazione",
+    "restart_module_warning": "Vuoi davvero riavviare {name}? Il servizio non sarà disponibile per qualche istante durante il riavvio.",
+    "go_to_node_details": "Vai ai dettagli del nodo",
+    "all_services_running": "Tutti i servizi sono attivi",
+    "search_images": "Cerca immagini",
+    "search_volumes": "Cerca volumi",
+    "service_failed": "In errore"
+>>>>>>> Stashed changes
   },
   "settings": {
     "save": "Salva",
@@ -52,7 +62,11 @@
     "generic_error": "Qualcosa è andato storto",
     "401": "Autenticazione non valida",
     "403": "Operazione non autorizzata",
+<<<<<<< Updated upstream
     "cannot_retrieve_configuration": "Impossibile recuperare la configurazione"
+=======
+    "cannot_retrieve_configuration": "Impossibile leggere la configurazione"
+>>>>>>> Stashed changes
   },
   "action": {
     "configure-module": "Configura modulo",
@@ -62,7 +76,8 @@
     "get-name": "Visualizza nome",
     "list-backup-repositories": "Elenca repository di backup",
     "list-backups": "Elenca backup",
-    "list-installed-modules": "Elenco moduli installati"
+    "list-installed-modules": "Elenco moduli installati",
+    "restart-module": "Riavvia il modulo"
   },
   "task": {
     "cannot_create_task": "Impossibile eseguire task {action}"

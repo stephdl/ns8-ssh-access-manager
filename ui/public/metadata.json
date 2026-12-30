@@ -1,5 +1,6 @@
 {
   "name": "sam",
+  "upstream_name": "SSH Access Manager version set automatically",
   "description": {
     "en": "Audit and manage SSH authorized keys across your infrastructure. Detects anomalies, enforces ANSSI compliance, and provides a web UI for key lifecycle management.",
     "fr": "Auditez et gérez les clés SSH autorisées sur toute votre infrastructure. Détecte les anomalies, applique la conformité ANSSI et fournit une interface web pour gérer le cycle de vie des clés.",

@@ -10,7 +10,11 @@
     "404": "Baliabidea ez da aurkitu",
     "network_error": "Sare-errorea",
     "validation_error": "Balioztatze-errorea",
+<<<<<<< Updated upstream
     "cannot_retrieve_configuration": "Ezin da konfigurazioa eskuratu"
+=======
+    "cannot_retrieve_configuration": "Ezin da konfigurazioa lortu"
+>>>>>>> Stashed changes
   },
   "settings": {
     "configure_instance": "{instance} konfiguratu",
@@ -49,10 +53,20 @@
     "installation_node": "Instalazio-nodoa",
     "node": "Nodoa",
     "no_volumes": "Bolumenik ez",
+<<<<<<< Updated upstream
     "sam_webapp": "sam web aplikazioa",
     "not_configured": "Konfiguratu gabe",
     "open_webapp": "Ireki sam",
     "configure": "Konfiguratu"
+=======
+    "restart_application": "Berrabiarazi aplikazioa",
+    "restart_module_warning": "Ziur {name} berrabiarazi nahi duzula? Zerbitzua une batez ez da erabilgarri egongo.",
+    "go_to_node_details": "Joan nodoaren xehetasunetara",
+    "all_services_running": "Zerbitzu guztiak martxan daude",
+    "search_images": "Bilatu irudiak",
+    "search_volumes": "Bilatu bolumenak",
+    "service_failed": "Huts egin du"
+>>>>>>> Stashed changes
   },
   "about": {
     "title": "Honi buruz"
@@ -65,7 +79,8 @@
     "get-status": "Egoera berreskuratu",
     "configure-module": "Modulua konfiguratu",
     "get-configuration": "Konfigurazioa berreskuratu",
-    "get-name": "Izena berreskuratu"
+    "get-name": "Izena berreskuratu",
+    "restart-module": "Berrabiarazi modulua"
   },
   "task": {
     "cannot_create_task": "Ezin da zeregina {action} sortu"
