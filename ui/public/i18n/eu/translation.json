@@ -9,15 +9,25 @@
     "network_timeout": "Sarearen denbora-muga",
     "404": "Baliabidea ez da aurkitu",
     "network_error": "Sare-errorea",
-    "validation_error": "Balioztatze-errorea"
+    "validation_error": "Balioztatze-errorea",
+    "cannot_retrieve_configuration": "Ezin da konfigurazioa eskuratu"
   },
   "settings": {
-    "test_field": "Proba-eremua",
     "configure_instance": "{instance} konfiguratu",
     "save": "Gorde",
     "title": "Ezarpenak",
     "default_password_warning": "Administratzailearen lehenetsitako pasahitza erabiltzen",
-    "default_password_warning_description": "{user} kontuak {password} lehenetsitako pasahitza erabiltzen du oraindik. Hasi saioa ssh-access-manager-en eta aldatu ezazu."
+    "default_password_warning_description": "{user} kontuak {password} lehenetsitako pasahitza erabiltzen du oraindik. Hasi saioa ssh-access-manager-en eta aldatu ezazu.",
+    "sam_fqdn": "sam ostalari-izena (FQDN)",
+    "lets_encrypt": "Eskatu Let's Encrypt ziurtagiria",
+    "enabled": "Gaituta",
+    "disabled": "Desgaituta",
+    "advanced": "Aurreratua",
+    "configuring": "Konfiguratzen",
+    "instance_configuration": "Konfiguratu sam",
+    "domain_already_used_in_traefik": "Domeinua dagoeneko erabiltzen da Traefik-en",
+    "host_pattern": "Domeinu-izen oso baliozkoa izan behar du",
+    "host_format": "Domeinu-izen oso baliozkoa izan behar du"
   },
   "common": {
     "required": "Beharrezkoa",
@@ -38,7 +48,11 @@
     "title": "Egoera",
     "installation_node": "Instalazio-nodoa",
     "node": "Nodoa",
-    "no_volumes": "Bolumenik ez"
+    "no_volumes": "Bolumenik ez",
+    "sam_webapp": "sam web aplikazioa",
+    "not_configured": "Konfiguratu gabe",
+    "open_webapp": "Ireki sam",
+    "configure": "Konfiguratu"
   },
   "about": {
     "title": "Honi buruz"

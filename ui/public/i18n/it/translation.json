@@ -18,15 +18,28 @@
     "app_instance": "Istanza app",
     "app_volumes": "Volume app|Volumi app",
     "installation_node": "Nodo",
-    "mount": "Percorso di mount"
+    "mount": "Percorso di mount",
+    "sam_webapp": "App web sam",
+    "not_configured": "Non configurato",
+    "open_webapp": "Apri sam",
+    "configure": "Configura"
   },
   "settings": {
     "save": "Salva",
     "title": "Impostazioni",
     "configure_instance": "Configura {instance}",
-    "test_field": "Campo di test",
     "default_password_warning": "Password amministratore predefinita in uso",
-    "default_password_warning_description": "L'account {user} usa ancora la password predefinita {password}. Accedi a ssh-access-manager e cambiala."
+    "default_password_warning_description": "L'account {user} usa ancora la password predefinita {password}. Accedi a ssh-access-manager e cambiala.",
+    "sam_fqdn": "Nome host di sam (FQDN)",
+    "lets_encrypt": "Richiedi certificato Let's Encrypt",
+    "enabled": "Abilitato",
+    "disabled": "Disabilitato",
+    "advanced": "Avanzate",
+    "configuring": "Configurazione in corso",
+    "instance_configuration": "Configura sam",
+    "domain_already_used_in_traefik": "Dominio già usato in Traefik",
+    "host_pattern": "Deve essere un nome di dominio completo valido",
+    "host_format": "Deve essere un nome di dominio completo valido"
   },
   "error": {
     "error": "Errore",
@@ -38,7 +51,8 @@
     "network_timeout": "Timeout di rete",
     "generic_error": "Qualcosa è andato storto",
     "401": "Autenticazione non valida",
-    "403": "Operazione non autorizzata"
+    "403": "Operazione non autorizzata",
+    "cannot_retrieve_configuration": "Impossibile recuperare la configurazione"
   },
   "action": {
     "configure-module": "Configura modulo",

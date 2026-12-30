@@ -9,15 +9,25 @@
     "network_timeout": "Netzwerk Timeout",
     "404": "Ressource nicht gefunden",
     "network_error": "Netzwerkfehler",
-    "validation_error": "Fehlerhafte Prüfung"
+    "validation_error": "Fehlerhafte Prüfung",
+    "cannot_retrieve_configuration": "Konfiguration kann nicht abgerufen werden"
   },
   "settings": {
-    "test_field": "Testfeld",
     "configure_instance": "{instance} konfigurieren",
     "save": "Speichern",
     "title": "Einstellungen",
     "default_password_warning": "Standard-Administratorpasswort in Verwendung",
-    "default_password_warning_description": "Das Konto {user} verwendet noch das Standardpasswort {password}. Melden Sie sich bei ssh-access-manager an und ändern Sie es."
+    "default_password_warning_description": "Das Konto {user} verwendet noch das Standardpasswort {password}. Melden Sie sich bei ssh-access-manager an und ändern Sie es.",
+    "sam_fqdn": "sam Hostname (FQDN)",
+    "lets_encrypt": "Let's Encrypt Zertifikat anfordern",
+    "enabled": "Aktiviert",
+    "disabled": "Deaktiviert",
+    "advanced": "Erweitert",
+    "configuring": "Wird konfiguriert",
+    "instance_configuration": "sam konfigurieren",
+    "domain_already_used_in_traefik": "Domain wird bereits in Traefik verwendet",
+    "host_pattern": "Muss ein gültiger vollqualifizierter Domainname sein",
+    "host_format": "Muss ein gültiger vollqualifizierter Domainname sein"
   },
   "common": {
     "required": "erforderlich",
@@ -38,7 +48,11 @@
     "title": "Status",
     "installation_node": "Knoten der Installation",
     "node": "Knoten",
-    "no_volumes": "keine Volumen"
+    "no_volumes": "keine Volumen",
+    "sam_webapp": "sam-Webanwendung",
+    "not_configured": "Nicht konfiguriert",
+    "open_webapp": "sam öffnen",
+    "configure": "Konfigurieren"
   },
   "about": {
     "title": "Über"
@@ -54,6 +68,6 @@
     "get-name": "Name abrufen"
   },
   "task": {
-    "cannot_create_task": "{task} kann nicht erstellt werden"
+    "cannot_create_task": "Aufgabe {action} kann nicht erstellt werden"
   }
 }
