@@ -9,15 +9,25 @@
     "network_timeout": "Tiempo de espera de red agotado",
     "404": "Recurso no encontrado",
     "network_error": "Fallo de red",
-    "validation_error": "Fallo en la validación"
+    "validation_error": "Fallo en la validación",
+    "cannot_retrieve_configuration": "No se puede obtener la configuración"
   },
   "settings": {
-    "test_field": "Campo de prueba",
     "configure_instance": "Configurar {instance}",
     "save": "Guardar",
     "title": "Ajustes",
     "default_password_warning": "Contraseña de administrador por defecto en uso",
-    "default_password_warning_description": "La cuenta {user} sigue usando la contraseña por defecto {password}. Inicia sesión en ssh-access-manager y cámbiala."
+    "default_password_warning_description": "La cuenta {user} sigue usando la contraseña por defecto {password}. Inicia sesión en ssh-access-manager y cámbiala.",
+    "sam_fqdn": "Nombre de host de sam (FQDN)",
+    "lets_encrypt": "Solicitar certificado Let's Encrypt",
+    "enabled": "Activado",
+    "disabled": "Desactivado",
+    "advanced": "Avanzado",
+    "configuring": "Configurando",
+    "instance_configuration": "Configurar sam",
+    "domain_already_used_in_traefik": "Dominio ya usado en Traefik",
+    "host_pattern": "Debe ser un nombre de dominio completo válido",
+    "host_format": "Debe ser un nombre de dominio completo válido"
   },
   "common": {
     "required": "Obligatorio",
@@ -38,7 +48,11 @@
     "title": "Estado",
     "installation_node": "Nodo de instalación",
     "node": "Nodo",
-    "no_volumes": "No hay volúmenes"
+    "no_volumes": "No hay volúmenes",
+    "sam_webapp": "Aplicación web sam",
+    "not_configured": "No configurado",
+    "open_webapp": "Abrir sam",
+    "configure": "Configurar"
   },
   "about": {
     "title": "Acerca de"
